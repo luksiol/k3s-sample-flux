@@ -26,7 +26,6 @@ spec:
             - |
               mkdir -p /app
               cat << 'EOF' > /app/index.php
-              <?php
               <!DOCTYPE html>
               <html lang="pl">
               <head>
@@ -43,7 +42,7 @@ spec:
               </head>
               <body>
                   <h2>GATEWAY - API - main index</h2>
-                  <b>Sample apps (depends from test env):
+                  <b>Sample apps (depends from test env)</b>:
                   <ol>
                   <li><a href="/no-pvc">/no-pvc</a>
                   <li><a href="/pvc-ovirt">/pvc-ovirt</a>
