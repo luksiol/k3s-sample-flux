@@ -4,7 +4,7 @@ metadata:
   name: test-app-main
   namespace: sample-apps
 spec:
-  replicas: 3
+  replicas: 1
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -21,11 +21,24 @@ spec:
       containers:
         - name: web-server
           image: php:8.2-cli-alpine
+          env:
+            - name: K8S_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
           command: ["/bin/sh", "-c"]
           args:
             - |
               mkdir -p /app
               cat << 'EOF' > /app/index.php
+              <?php
+              $nodeName = getenv('K8S_NODE_NAME') ?: 'Node N/A';
+              $podName = gethostname();
+              $clientIp    = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? 'No header X-Forwarded-For';
+              $remoteAddr  = $_SERVER['REMOTE_ADDR'] ?? 'No REMOTE_ADDR';
+              $clientProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? 'No header  X-Forwarded-Proto';
+              $clientPort  = $_SERVER['HTTP_X_FORWARDED_PORT'] ?? 'No header  X-Forwarded-Port';
+              ?>
               <!DOCTYPE html>
               <html lang="pl">
               <head>
@@ -42,17 +55,34 @@ spec:
               </head>
               <body>
                   <h2>GATEWAY - API - main index</h2>
-                  <b>Sample apps (depends from test env)</b>:
-                  <ol>
-                  <li><a href="/no-pvc">/no-pvc</a>
-                  <li><a href="/pvc-ovirt">/pvc-ovirt</a>
-                  <li><a href="/pvc-default">/pvc-default</a>
-                  <li><a href="/pvc-internal-nfs1">/pvc-internal-nfs1</a>
-                  <li><a href="/pvc-internal-nfs2">/pvc-internal-nfs2</a>
-                  <li><a href="/pvc-external-nfs">/pvc-external-nfs</a>
-                  <li><a href="/customca">/customca</a>
-                  <li><a href="/pvc-vmware">/pvc-vmware</a>
-                  <ol>
+                  <div class="info-box">
+                      App is working on k3s node: <span style="color: #d9534f;"><?php echo htmlspecialchars($nodeName); ?> / <?php echo $podName; ?></span>
+                  </div>
+                  <div class="info-box">
+                  <?php
+                  echo "<h3>Info:</h3>";
+                  echo "<ul>";
+                  echo "<li><b>Node (Pod):</b> " . htmlspecialchars($nodeName) . "</li>";
+                  echo "<li><b>X-Forwarded-For:</b> " . htmlspecialchars($clientIp) . "</li>";
+                  echo "<li><b>REMOTE_ADDR:</b> " . htmlspecialchars($remoteAddr) . "</li>";
+                  echo "<li><b>X-Forwarded-Proto:</b> " . htmlspecialchars($clientProto) . "</li>";
+                  echo "<li><b>X-Forwarded-Port:</b> " . htmlspecialchars($clientPort) . "</li>";
+                  echo "</ul>";
+                  ?>
+                  </div>
+                  <div class="info-box">
+                  <ul>
+                  echo "<h3>Sample apps (depends from test env):</h3>";
+                  <li><a href="/no-pvc">/no-pvc</a></li>
+                  <li><a href="/pvc-ovirt">/pvc-ovirt</a></li>
+                  <li><a href="/pvc-default">/pvc-default</a></li>
+                  <li><a href="/pvc-internal-nfs1">/pvc-internal-nfs1</a></li>
+                  <li><a href="/pvc-internal-nfs2">/pvc-internal-nfs2</a></li>
+                  <li><a href="/pvc-external-nfs">/pvc-external-nfs</a></li>
+                  <li><a href="/customca">/customca</a></li>
+                  <li><a href="/pvc-vmware">/pvc-vmware</a></li>
+                  <ul>
+                  </div>
               </body>
               </html>
               EOF
