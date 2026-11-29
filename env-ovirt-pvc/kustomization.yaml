@@ -15,10 +15,10 @@ resources:
   - test-app-pvc-internal-nfs1/Service.yaml
   - test-app-pvc-internal-nfs1/HTTPRoute.yaml
 
-  - test-app-pvc-internal-nfs2/PVC.yaml
-  - test-app-pvc-internal-nfs2/Deployment.yaml
-  - test-app-pvc-internal-nfs2/Service.yaml
-  - test-app-pvc-internal-nfs2/HTTPRoute.yaml
+#  - test-app-pvc-internal-nfs2/PVC.yaml
+#  - test-app-pvc-internal-nfs2/Deployment.yaml
+#  - test-app-pvc-internal-nfs2/Service.yaml
+#  - test-app-pvc-internal-nfs2/HTTPRoute.yaml
 
 #  - test-app-pvc-external-nfs/PVC.yaml
 #  - test-app-pvc-external-nfs/Deployment.yaml
