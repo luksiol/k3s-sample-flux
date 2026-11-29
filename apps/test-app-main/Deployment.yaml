@@ -72,7 +72,7 @@ spec:
                   </div>
                   <div class="info-box">
                   <ul>
-                  echo "<h3>Sample apps (depends from test env):</h3>";
+                  <h3>Sample apps (depends from test env):</h3>
                   <li><a href="/no-pvc">/no-pvc</a></li>
                   <li><a href="/pvc-ovirt">/pvc-ovirt</a></li>
                   <li><a href="/pvc-default">/pvc-default</a></li>
