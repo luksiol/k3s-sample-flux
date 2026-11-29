@@ -3,6 +3,10 @@ kind: Kustomization
 resources:
   - ../apps/Namespace.yaml
 
+  - ../apps/test-app-main/Deployment.yaml
+  - ../apps/test-app-main/Service.yaml
+  - ../apps/test-app-main/HTTPRoute.yaml
+
   - ../apps/test-app-no-pvc/Secret.yaml
   - ../apps/test-app-no-pvc/Secret2.sops.yaml
   - ../apps/test-app-no-pvc/Deployment.yaml

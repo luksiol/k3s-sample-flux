@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-app-main
+  namespace: sample-apps
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: test-app-main
+  template:
+    metadata:
+      labels:
+        app: test-app-main
+    spec:
+      containers:
+        - name: web-server
+          image: php:8.2-cli-alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              mkdir -p /app
+              cat << 'EOF' > /app/index.php
+              <?php
+              <!DOCTYPE html>
+              <html lang="pl">
+              <head>
+                  <meta charset="UTF-8">
+                  <title>Test-APP - Main index</title>
+                  <style>
+                      body { font-family: Arial, sans-serif; margin: 30px; line-height: 1.6; }
+                      .info-box { background: #e2e3e5; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-weight: bold; color: #383d41; }
+                      form { margin-bottom: 30px; padding: 15px; background: #f4f4f4; border-radius: 5px; }
+                      input[type="text"] { width: 300px; padding: 8px; font-size: 14px; }
+                      input[type="submit"] { padding: 8px 15px; font-size: 14px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 3px; }
+                      pre { background: #222; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; }
+                  </style>
+              </head>
+              <body>
+                  <h2>GATEWAY - API - main index</h2>
+                  <b>Sample apps (depends from test env):
+                  <ol>
+                  <li><a href="/no-pvc">/no-pvc</a>
+                  <li><a href="/pvc-ovirt">/pvc-ovirt</a>
+                  <li><a href="/pvc-default">/pvc-default</a>
+                  <li><a href="/pvc-internal-nfs1">/pvc-internal-nfs1</a>
+                  <li><a href="/pvc-internal-nfs2">/pvc-internal-nfs2</a>
+                  <li><a href="/pvc-external-nfs">/pvc-external-nfs</a>
+                  <li><a href="/customca">/customca</a>
+                  <li><a href="/pvc-vmware">/pvc-vmware</a>
+                  <ol>
+              </body>
+              </html>
+              EOF
+              exec php -S 0.0.0.0:8080 -t /app 2>/dev/null
+          ports:
+            - containerPort: 8080
+              name: http
