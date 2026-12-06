@@ -76,6 +76,7 @@ spec:
                   <li><a href="/no-pvc">/no-pvc</a></li>
                   <li><a href="/pvc-ovirt">/pvc-ovirt</a></li>
                   <li><a href="/pvc-default">/pvc-default</a></li>
+                  <li><a href="/pvc-default-multipod">/pvc-default-multipod</a></li>
                   <li><a href="/pvc-internal-nfs1">/pvc-internal-nfs1</a></li>
                   <li><a href="/pvc-internal-nfs2">/pvc-internal-nfs2</a></li>
                   <li><a href="/pvc-external-nfs">/pvc-external-nfs</a></li>
