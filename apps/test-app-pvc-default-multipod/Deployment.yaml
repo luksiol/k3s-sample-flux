@@ -86,7 +86,7 @@ spec:
               <html lang="pl">
               <head>
                   <meta charset="UTF-8">
-                  <title>Test-APP - with DEFAULT STORAGE CLASS PVC</title>
+                  <title>Test-APP - with DEFAULT STORAGE CLASS PVC MULTIPOD WRITE</title>
                   <style>
                       body { font-family: Arial, sans-serif; margin: 30px; line-height: 1.6; }
                       .info-box { background: #e2e3e5; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-weight: bold; color: #383d41; }
@@ -97,7 +97,7 @@ spec:
                   </style>
               </head>
               <body>
-                  <h2>GATEWAY - API with DEFAULT STORAGE CLASS PVC</h2>
+                  <h2>GATEWAY - API with DEFAULT STORAGE CLASS PVC MULTIPOD WRITE</h2>
                   <div class="info-box">
                       App is working on k3s node: <span style="color: #d9534f;"><?php echo htmlspecialchars($nodeName); ?> / <?php echo $podName; ?></span>
                   </div>
