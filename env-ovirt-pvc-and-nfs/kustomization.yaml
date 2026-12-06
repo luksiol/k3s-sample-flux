@@ -34,10 +34,10 @@ resources:
   - ../apps/test-app-pvc-ovirt/Service.yaml
   - ../apps/test-app-pvc-ovirt/HTTPRoute.yaml
 
-  - ../apps/test-app-pvc-default/PVC.yaml
-  - ../apps/test-app-pvc-default/Deployment.yaml
-  - ../apps/test-app-pvc-default/Service.yaml
-  - ../apps/test-app-pvc-default/HTTPRoute.yaml
+  - ../apps/test-app-pvc-default-multipod/PVC.yaml
+  - ../apps/test-app-pvc-default-multipod/Deployment.yaml
+  - ../apps/test-app-pvc-default-multipod/Service.yaml
+  - ../apps/test-app-pvc-default-multipod/HTTPRoute.yaml
 
 #  - test-app-customca/Deployment.yaml
 #  - test-app-customca/Service.yaml
