@@ -34,6 +34,11 @@ resources:
   - ../apps/test-app-pvc-ovirt/Service.yaml
   - ../apps/test-app-pvc-ovirt/HTTPRoute.yaml
 
+  - ../apps/test-app-pvc-ovirt-static/PVC.yaml
+  - ../apps/test-app-pvc-ovirt-static/Deployment.yaml
+  - ../apps/test-app-pvc-ovirt-static/Service.yaml
+  - ../apps/test-app-pvc-ovirt-static/HTTPRoute.yaml
+
   - ../apps/test-app-pvc-default/PVC.yaml
   - ../apps/test-app-pvc-default/Deployment.yaml
   - ../apps/test-app-pvc-default/Service.yaml
