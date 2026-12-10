@@ -5,7 +5,7 @@ Static create PV:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: k3s-static-pv
+  name: k3s-ovirt-static-pv
 spec:
   capacity:
     storage: 3Gi

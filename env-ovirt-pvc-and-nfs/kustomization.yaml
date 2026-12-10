@@ -44,6 +44,12 @@ resources:
   - ../apps/test-app-pvc-default-multipod/Service.yaml
   - ../apps/test-app-pvc-default-multipod/HTTPRoute.yaml
 
+  - ../apps/test-app-pvc-nfs-static/PVC.yaml
+  - ../apps/test-app-pvc-nfs-static/Deployment.yaml
+  - ../apps/test-app-pvc-nfs-static/Service.yaml
+  - ../apps/test-app-pvc-nfs-static/HTTPRoute.yaml
+
+
 #  - test-app-customca/Deployment.yaml
 #  - test-app-customca/Service.yaml
 #  - test-app-customca/HTTPRoute.yaml

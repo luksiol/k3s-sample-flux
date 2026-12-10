@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-app-pvc-nfs-static
+  namespace: sample-apps
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  volumeName: k3s-nfs-static-pv
+  resources:
+    requests:
+      storage: 3Gi
+

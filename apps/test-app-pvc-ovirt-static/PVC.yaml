@@ -7,7 +7,7 @@ spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: ""
-  volumeName: k3s-static-pv
+  volumeName: k3s-ovirt-static-pv
   resources:
     requests:
       storage: 3Gi
