@@ -12,7 +12,6 @@ spec:
   accessModes:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
-  storageClassName: "ovirt-nvme"
   claimRef:
     namespace: sample-apps
     name: test-app-pvc-ovirt-static

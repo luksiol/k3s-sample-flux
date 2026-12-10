@@ -75,6 +75,7 @@ spec:
                   <h3>Sample apps (depends from test env):</h3>
                   <li><a href="/no-pvc">/no-pvc</a></li>
                   <li><a href="/pvc-ovirt">/pvc-ovirt</a></li>
+                  <li><a href="/pvc-ovirt-static">/pvc-ovirt-static</a></li>
                   <li><a href="/pvc-default">/pvc-default</a></li>
                   <li><a href="/pvc-default-multipod">/pvc-default-multipod</a></li>
                   <li><a href="/pvc-internal-nfs1">/pvc-internal-nfs1</a></li>
