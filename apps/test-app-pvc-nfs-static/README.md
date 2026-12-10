@@ -28,6 +28,6 @@ spec:
     driver: nfs.csi.k8s.io
     volumeHandle: k3s-nfs.internal-k3s-nfs-static-pv
     volumeAttributes:
-       server: 192.168.1.10
+       server: k3s-nfs.internal
        share: /var/nfs/k3s-nfs-static-pv
 ```
