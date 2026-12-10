@@ -1,5 +1,6 @@
 Static create PV:
 
+```yaml
 ---
 apiVersion: v1
 kind: PersistentVolume
@@ -19,3 +20,4 @@ spec:
     driver: csi.ovirt.org
     volumeHandle: "<uuid-disk-from-ovirt>"
     fsType: ext4
+```
