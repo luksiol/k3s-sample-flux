@@ -1,4 +1,5 @@
 ## Create disk via govc
+```
 export GOVC_URL='https://vcenter.home.lab'
 export GOVC_USERNAME='administrator@vsphere.local'
 export GOVC_PASSWORD='ExamplePass@456'
@@ -6,6 +7,7 @@ export GOVC_INSECURE=true
 export GOVC_DATACENTER='mydc1'
 
 alias govc='docker run --rm -it --network host -e GOVC_URL -e GOVC_USERNAME -e GOVC_PASSWORD -e GOVC_INSECURE -e GOVC_DATACENTER vmware/govc /govc'
+```
 
 ### Test conection
 govc ls
