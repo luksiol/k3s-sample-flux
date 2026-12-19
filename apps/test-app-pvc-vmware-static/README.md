@@ -38,7 +38,7 @@ spec:
     namespace: sample-apps
     name: test-app-pvc-vmware-static
   csi:
-    driver: csi.ovirt.org
-    volumeHandle: "8580bca8-4884-464b-a79e-983b9524eb89"
+    driver: csi.vsphere.vmware.com
+    volumeHandle: "<uuid>"
     fsType: ext4
 ```
