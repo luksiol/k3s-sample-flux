@@ -13,7 +13,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /pvc-ovirt-static
+            value: /pvc-vmware-static
       backendRefs:
         - group: ''
           kind: Service
