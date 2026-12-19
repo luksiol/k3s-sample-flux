@@ -53,9 +53,3 @@ resources:
 #  - test-app-customca/Deployment.yaml
 #  - test-app-customca/Service.yaml
 #  - test-app-customca/HTTPRoute.yaml
-
-#  - test-app-pvc-vmware/PVC.yaml
-#  - test-app-pvc-vmware/Deployment.yaml
-#  - test-app-pvc-vmware/Service.yaml
-#  - test-app-pvc-vmware/HTTPRoute.yaml
-
