@@ -1,4 +1,5 @@
-Static create PV:
+1. Create disk in Ovirt and get uuid
+2. Create Static PV:
 
 ```yaml
 ---
