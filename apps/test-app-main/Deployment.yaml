@@ -84,6 +84,7 @@ spec:
                   <li><a href="/pvc-external-nfs">/pvc-external-nfs</a></li>
                   <li><a href="/customca">/customca</a></li>
                   <li><a href="/pvc-vmware">/pvc-vmware</a></li>
+                  <li><a href="/pvc-vmware-static">/pvc-vmware-static</a></li>
                   <ul>
                   </div>
               </body>
