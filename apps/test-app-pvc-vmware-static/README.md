@@ -18,8 +18,10 @@ govc disk.create -ds="DatastoreNFS3" -size 3G test-static-disk
 *get returned id*
 
 ### Useful commands
+```
 govc disk.ls -json -ds="DatastoreNFS3" | grep -E '"id"|"name"|"filePath"'  (we can identify vmdk in filePath)
 govc volume.ls
+```
 
 
 ```yaml
