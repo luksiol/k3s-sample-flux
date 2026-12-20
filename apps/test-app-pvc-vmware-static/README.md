@@ -28,6 +28,10 @@ apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: k3s-vmware-static-pv
+  labels:
+    app: myapp
+    namespace: sample-apps
+    cluster: k3s-demo.internal
 spec:
   capacity:
     storage: 3Gi
